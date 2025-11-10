@@ -1,0 +1,80 @@
+{
+  "kind": "collectionType",
+  "collectionName": "articles",
+  "info": {
+    "singularName": "article",
+    "pluralName": "articles",
+    "displayName": "Article",
+    "description": "Create your blog content"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text",
+      "maxLength": 80
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title"
+    },
+    "cover": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images", "files", "videos"]
+    },
+    "author": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::author.author",
+      "inversedBy": "articles"
+    },
+    "category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::category.category",
+      "inversedBy": "articles"
+    },
+    "blocks": {
+      "type": "dynamiczone",
+      "components": [
+        "shared.media",
+        "shared.quote",
+        "shared.rich-text",
+        "shared.slider"
+      ]
+    },
+    "duracao": {
+      "type": "enumeration",
+      "enum": [
+        "Algumas horas",
+        "Um dia inteiro",
+        "Dias contínuos",
+        "Frequentemente"
+      ]
+    },
+    "datahora_inicio": {
+      "type": "datetime"
+    },
+    "datahora_fim": {
+      "type": "datetime"
+    },
+    "datas_evento": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.data-evento"
+    },
+    "hora_inicio": {
+      "type": "time"
+    },
+    "hora_fim": {
+      "type": "time"
+    }
+  }
+}

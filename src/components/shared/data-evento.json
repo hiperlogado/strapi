@@ -1,0 +1,16 @@
+
+{
+  "collectionName": "components_shared_data_eventos",
+  "info": {
+    "displayName": "Data Evento",
+    "icon": "calendar"
+  },
+  "options": {},
+  "attributes": {
+    "data": {
+      "type": "date",
+      "required": true
+    }
+  }
+}
+
