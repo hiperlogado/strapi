@@ -497,6 +497,7 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
     >;
     hora_fim: Schema.Attribute.Time;
     hora_inicio: Schema.Attribute.Time;
+    link: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
