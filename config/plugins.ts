@@ -36,7 +36,7 @@ cacheControlMaxAge: 31536000,
         path: '/documentation',
       },
       servers: [
-        { url: 'http://localhost:1337/api', description: 'Development server' },
+        { url: , description: 'Development server' },
       ],
       externalDocs: {
         description: 'Find out more',
