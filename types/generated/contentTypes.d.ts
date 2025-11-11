@@ -485,7 +485,7 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
     datas_evento: Schema.Attribute.Component<'shared.data-evento', true>;
     description: Schema.Attribute.Text &
       Schema.Attribute.SetMinMaxLength<{
-        maxLength: 80;
+        maxLength: 200;
       }>;
     destaque: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     duracao: Schema.Attribute.Enumeration<
