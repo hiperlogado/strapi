@@ -14,7 +14,7 @@
       "name": "Apache 2.0",
       "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "x-generation-date": "2025-11-11T08:21:02.989Z"
+    "x-generation-date": "2025-11-11T09:46:10.843Z"
   },
   "x-strapi-config": {
     "plugins": [
@@ -4686,6 +4686,15 @@
                   "example": "string or id"
                 }
               },
+              "id_legacy": {
+                "type": "integer"
+              },
+              "home": {
+                "type": "boolean"
+              },
+              "destaque": {
+                "type": "boolean"
+              },
               "locale": {
                 "type": "string"
               },
@@ -5893,6 +5902,15 @@
                         }
                       }
                     },
+                    "id_legacy": {
+                      "type": "integer"
+                    },
+                    "home": {
+                      "type": "boolean"
+                    },
+                    "destaque": {
+                      "type": "boolean"
+                    },
                     "createdAt": {
                       "type": "string",
                       "format": "date-time"
@@ -6088,6 +6106,15 @@
                 }
               }
             }
+          },
+          "id_legacy": {
+            "type": "integer"
+          },
+          "home": {
+            "type": "boolean"
+          },
+          "destaque": {
+            "type": "boolean"
           },
           "createdAt": {
             "type": "string",
@@ -7465,6 +7492,15 @@
                     }
                   }
                 },
+                "id_legacy": {
+                  "type": "integer"
+                },
+                "home": {
+                  "type": "boolean"
+                },
+                "destaque": {
+                  "type": "boolean"
+                },
                 "createdAt": {
                   "type": "string",
                   "format": "date-time"
@@ -8745,6 +8781,15 @@
                       }
                     }
                   }
+                },
+                "id_legacy": {
+                  "type": "integer"
+                },
+                "home": {
+                  "type": "boolean"
+                },
+                "destaque": {
+                  "type": "boolean"
                 },
                 "createdAt": {
                   "type": "string",
@@ -11131,6 +11176,15 @@
                       }
                     }
                   }
+                },
+                "id_legacy": {
+                  "type": "integer"
+                },
+                "home": {
+                  "type": "boolean"
+                },
+                "destaque": {
+                  "type": "boolean"
                 },
                 "createdAt": {
                   "type": "string",

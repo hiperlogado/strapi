@@ -87,6 +87,14 @@
     },
     "id_legacy": {
       "type": "integer"
+    },
+    "home": {
+      "type": "boolean",
+      "default": false
+    },
+    "destaque": {
+      "type": "boolean",
+      "default": false
     }
   }
 }

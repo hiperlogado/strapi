@@ -487,6 +487,7 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
       Schema.Attribute.SetMinMaxLength<{
         maxLength: 80;
       }>;
+    destaque: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     duracao: Schema.Attribute.Enumeration<
       [
         'Algumas horas',
@@ -495,8 +496,10 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
         'Frequentemente',
       ]
     >;
+    home: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     hora_fim: Schema.Attribute.Time;
     hora_inicio: Schema.Attribute.Time;
+    id_legacy: Schema.Attribute.Integer;
     link: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
