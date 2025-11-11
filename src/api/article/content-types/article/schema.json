@@ -84,6 +84,9 @@
       "relation": "manyToMany",
       "target": "api::tag.tag",
       "inversedBy": "articles"
+    },
+    "id_legacy": {
+      "type": "integer"
     }
   }
 }
