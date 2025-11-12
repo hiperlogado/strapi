@@ -1,0 +1,30 @@
+{
+  "kind": "collectionType",
+  "collectionName": "anexos",
+  "info": {
+    "singularName": "anexo",
+    "pluralName": "anexos",
+    "displayName": "Anexo"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "link": {
+      "type": "string"
+    },
+    "articles": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::article.article",
+      "mappedBy": "anexo"
+    },
+    "tags": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::tag.tag",
+      "inversedBy": "anexos"
+    }
+  }
+}

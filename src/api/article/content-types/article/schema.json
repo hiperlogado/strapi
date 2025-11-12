@@ -85,6 +85,12 @@
       "target": "api::tag.tag",
       "inversedBy": "articles"
     },
+    "anexo": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::anexo.anexo",
+      "inversedBy": "articles"
+    },
     "id_legacy": {
       "type": "integer"
     },

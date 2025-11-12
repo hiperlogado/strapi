@@ -21,6 +21,12 @@
       "relation": "manyToMany",
       "target": "api::article.article",
       "inversedBy": "tags"
+    },
+    "anexos": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::anexo.anexo",
+      "mappedBy": "tags"
     }
   }
 }
