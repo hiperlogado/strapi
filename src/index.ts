@@ -1,20 +1,52 @@
-// import type { Core } from '@strapi/strapi';
+import { Core } from '@strapi/strapi';
+
+const recursivelyReplaceOperators = (data: any, operators: any): any => {
+  if (Array.isArray(data)) {
+    return data.map((item) => recursivelyReplaceOperators(item, operators));
+  }
+
+  if (data && typeof data === 'object' && !(data instanceof Date)) {
+    const result: { [key: string]: any } = {};
+    for (const [key, value] of Object.entries(data)) {
+      const operator = operators[key];
+      const newKey = operator ? operator.strapiOperator : key;
+      result[newKey] = recursivelyReplaceOperators(value, operators);
+    }
+    return result;
+  }
+
+  return data;
+};
 
 export default {
-  /**
-   * An asynchronous register function that runs before
-   * your application is initialized.
-   *
-   * This gives you an opportunity to extend code.
-   */
-  register(/* { strapi }: { strapi: Core.Strapi } */) {},
+  register({ strapi }: { strapi: Core.Strapi }) {
+    const extensionService = strapi.plugin('graphql').service('extension');
 
-  /**
-   * An asynchronous bootstrap function that runs before
-   * your application gets started.
-   *
-   * This gives you an opportunity to set up your data model,
-   * run jobs, or perform some special logic.
-   */
-  bootstrap(/* { strapi }: { strapi: Core.Strapi } */) {},
+    extensionService.use(({ nexus }) => ({
+      typeDefs: `
+        type Query {
+          articleCount(filters: ArticleFiltersInput): Int
+        }
+      `,
+      resolversConfig: {
+        "Query.articleCount": {
+          auth: false, // <- torna público
+        },
+      },
+      resolvers: {
+        Query: {
+          articleCount: {
+            async resolve(parent: any, args: { filters?: any }, context: any) {
+              const { operators } = strapi.plugin('graphql').service('builders').filters;
+              const where = recursivelyReplaceOperators(args.filters, operators);
+
+              const count = await strapi.db.query('api::article.article').count({ where });
+
+              return count;
+            },
+          },
+        },
+      },
+    }));
+  },
 };
