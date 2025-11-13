@@ -29,6 +29,10 @@
     "home": {
       "type": "boolean",
       "default": false
+    },
+    "destaque": {
+      "type": "boolean",
+      "default": false
     }
   }
 }
