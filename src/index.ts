@@ -27,6 +27,10 @@ export default {
         type Query {
           articleCount(filters: ArticleFiltersInput): Int
         }
+        
+        extend type Article {
+          proximo: Int
+        }
       `,
       resolversConfig: {
         "Query.articleCount": {
@@ -46,6 +50,18 @@ export default {
             },
           },
         },
+        Article: {
+          proximo: {
+            resolve(parent: any, args: any, context: any) {
+              if (!parent.datahora_fim) {
+                return false;
+              }
+              const dataFim = new Date(parent.datahora_fim);
+              const agora = new Date();
+              return dataFim >= agora ? 1 : 0;
+            }
+          }
+        }
       },
     }));
   },
