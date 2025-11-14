@@ -14,7 +14,7 @@
       "name": "Apache 2.0",
       "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "x-generation-date": "2025-11-13T01:48:59.551Z"
+    "x-generation-date": "2025-11-14T23:12:17.354Z"
   },
   "x-strapi-config": {
     "plugins": [
@@ -5901,6 +5901,12 @@
                                     }
                                   }
                                 },
+                                "home": {
+                                  "type": "boolean"
+                                },
+                                "destaque": {
+                                  "type": "boolean"
+                                },
                                 "createdAt": {
                                   "type": "string",
                                   "format": "date-time"
@@ -7609,6 +7615,12 @@
                                 }
                               }
                             },
+                            "home": {
+                              "type": "boolean"
+                            },
+                            "destaque": {
+                              "type": "boolean"
+                            },
                             "createdAt": {
                               "type": "string",
                               "format": "date-time"
@@ -9005,6 +9017,12 @@
                                   }
                                 }
                               }
+                            },
+                            "home": {
+                              "type": "boolean"
+                            },
+                            "destaque": {
+                              "type": "boolean"
                             },
                             "createdAt": {
                               "type": "string",
@@ -11521,6 +11539,12 @@
                                   }
                                 }
                               }
+                            },
+                            "home": {
+                              "type": "boolean"
+                            },
+                            "destaque": {
+                              "type": "boolean"
                             },
                             "createdAt": {
                               "type": "string",

@@ -1,12 +1,28 @@
 export default ({ env }) => ({
   upload: {
+    config: env('BLOB_READ_WRITE_TOKEN')
+      ? {
+          provider: "strapi-provider-upload-vercel",
+          providerOptions: {
+            token: env('BLOB_READ_WRITE_TOKEN'),
+            addRandomSuffix: true,
+            cacheControlMaxAge: 31536000,
+            folder: "uploads",
+          },
+        }
+      : {
+          provider: "local",
+        },
+  },
+  'users-permissions': {
     config: {
-      provider: "strapi-provider-upload-vercel",
-      providerOptions: {
-        token: env('BLOB_READ_WRITE_TOKEN'),
-addRandomSuffix: true,
-cacheControlMaxAge: 31536000,
-        folder: "uploads",
+      jwtSecret: env('JWT_SECRET'),
+      providers: {
+        google: {
+          enabled: true,
+          key: env('GOOGLE_KEY'),
+          secret: env('GOOGLE_SECRET'),
+        },
       },
     },
   },
