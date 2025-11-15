@@ -6,33 +6,14 @@ const mime = require('mime-types');
 const { categories, authors, articles, global, about } = require('../data/data.json');
 
 async function seedExampleApp() {
-  const shouldImportSeedData = await isFirstRun();
-
-  if (shouldImportSeedData) {
-    try {
-      console.log('Setting up the template...');
-      await importSeedData();
-      console.log('Ready to go');
-    } catch (error) {
-      console.log('Could not import seed data');
-      console.error(error);
-    }
-  } else {
-    console.log(
-      'Seed data has already been imported. We cannot reimport unless you clear your database first.'
-    );
+  try {
+    console.log('Setting up the template...');
+    await importSeedData();
+    console.log('Ready to go');
+  } catch (error) {
+    console.log('Could not import seed data');
+    console.error(error);
   }
-}
-
-async function isFirstRun() {
-  const pluginStore = strapi.store({
-    environment: strapi.config.environment,
-    type: 'type',
-    name: 'setup',
-  });
-  const initHasRun = await pluginStore.get({ key: 'initHasRun' });
-  await pluginStore.set({ key: 'initHasRun', value: true });
-  return !initHasRun;
 }
 
 async function setPublicPermissions(newPermissions) {
@@ -47,13 +28,21 @@ async function setPublicPermissions(newPermissions) {
   const allPermissionsToCreate = [];
   Object.keys(newPermissions).map((controller) => {
     const actions = newPermissions[controller];
-    const permissionsToCreate = actions.map((action) => {
-      return strapi.query('plugin::users-permissions.permission').create({
-        data: {
+    const permissionsToCreate = actions.map(async (action) => {
+      const permission = await strapi.query('plugin::users-permissions.permission').findOne({
+        where: {
           action: `api::${controller}.${controller}.${action}`,
           role: publicRole.id,
         },
       });
+      if (!permission) {
+        return strapi.query('plugin::users-permissions.permission').create({
+          data: {
+            action: `api::${controller}.${controller}.${action}`,
+            role: publicRole.id,
+          },
+        });
+      }
     });
     allPermissionsToCreate.push(...permissionsToCreate);
   });
@@ -64,6 +53,11 @@ async function setAuthorPermissions() {
   const authorRole = await strapi.query('plugin::users-permissions.role').findOne({
     where: { type: 'author' },
   });
+
+  if (!authorRole) {
+    console.log('Author role not found. Skipping permissions.');
+    return;
+  }
 
   const permissions = [
     // Artigos: criar, listar, editar, apagar (apenas próprios)
@@ -78,12 +72,21 @@ async function setAuthorPermissions() {
 
   for (const perm of permissions) {
     for (const action of perm.actions) {
-      await strapi.query('plugin::users-permissions.permission').create({
-        data: {
+      const permission = await strapi.query('plugin::users-permissions.permission').findOne({
+        where: {
           action: `api::${perm.controller}.${perm.controller}.${action}`,
           role: authorRole.id,
         },
       });
+      if (!permission) {
+        await strapi.query('plugin::users-permissions.permission').create({
+          data: {
+            action: `api::${perm.controller}.${perm.controller}.${action}`,
+            role: authorRole.id,
+          },
+        });
+        console.log(`Created permission: ${perm.controller}.${action} for author`);
+      }
     }
   }
 }
@@ -282,6 +285,8 @@ async function importSeedData() {
   await importAbout();
   await createAuthorRole();
   await setAuthorPermissions();
+  await createAdminRole();
+  await setAdminPermissions();
 }
 
 async function createAuthorRole() {
@@ -297,6 +302,78 @@ async function createAuthorRole() {
         description: 'Pode criar, listar, editar e apagar rascunhos de seus próprios artigos, anexos e tags conforme regras.',
       },
     });
+    console.log('Created "Autor" role.');
+  }
+}
+
+async function createAdminRole() {
+  const existingRole = await strapi.query('plugin::users-permissions.role').findOne({
+    where: { type: 'admin' },
+  });
+
+  if (!existingRole) {
+    await strapi.query('plugin::users-permissions.role').create({
+      data: {
+        name: 'Admin',
+        type: 'admin',
+        description: 'Pode fazer qualquer coisa com todos os content-types.',
+      },
+    });
+    console.log('Created "Admin" role.');
+  }
+}
+
+async function setAdminPermissions() {
+  const adminRole = await strapi.query('plugin::users-permissions.role').findOne({
+    where: { type: 'admin' },
+  });
+
+  if (!adminRole) {
+    console.log('Admin role not found. Skipping permissions.');
+    return;
+  }
+
+  // Lista de todos os controllers principais do seu projeto
+  const controllers = [
+    'article',
+    'category',
+    'author',
+    'global',
+    'about',
+    'anexo',
+    'tag',
+    // Adicione outros content-types se necessário
+  ];
+
+  // Lista de todas as ações possíveis
+  const actions = [
+    'create',
+    'find',
+    'findOne',
+    'update',
+    'delete',
+    'publish',
+    // Adicione outras ações se necessário
+  ];
+
+  for (const controller of controllers) {
+    for (const action of actions) {
+      const permission = await strapi.query('plugin::users-permissions.permission').findOne({
+        where: {
+          action: `api::${controller}.${controller}.${action}`,
+          role: adminRole.id,
+        },
+      });
+      if (!permission) {
+        await strapi.query('plugin::users-permissions.permission').create({
+          data: {
+            action: `api::${controller}.${controller}.${action}`,
+            role: adminRole.id,
+          },
+        });
+        console.log(`Created permission: ${controller}.${action} for admin`);
+      }
+    }
   }
 }
 
