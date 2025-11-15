@@ -60,6 +60,34 @@ async function setPublicPermissions(newPermissions) {
   await Promise.all(allPermissionsToCreate);
 }
 
+async function setAuthorPermissions() {
+  const authorRole = await strapi.query('plugin::users-permissions.role').findOne({
+    where: { type: 'author' },
+  });
+
+  const permissions = [
+    // Artigos: criar, listar, editar, apagar (apenas próprios)
+    { controller: 'article', actions: ['create', 'find', 'findOne', 'update', 'delete'] },
+    // Anexos: criar, listar, editar, publicar (apenas próprios)
+    { controller: 'anexo', actions: ['create', 'find', 'findOne', 'update', 'publish'] },
+    // Tags: criar, listar, publicar (não editar)
+    { controller: 'tag', actions: ['create', 'find', 'findOne', 'publish'] },
+    // Categoria: associar (find, findOne para listar e associar)
+    { controller: 'category', actions: ['find', 'findOne'] },
+  ];
+
+  for (const perm of permissions) {
+    for (const action of perm.actions) {
+      await strapi.query('plugin::users-permissions.permission').create({
+        data: {
+          action: `api::${perm.controller}.${perm.controller}.${action}`,
+          role: authorRole.id,
+        },
+      });
+    }
+  }
+}
+
 function getFileSizeInBytes(filePath) {
   const stats = fs.statSync(filePath);
   const fileSizeInBytes = stats['size'];
@@ -252,6 +280,24 @@ async function importSeedData() {
   await importArticles();
   await importGlobal();
   await importAbout();
+  await createAuthorRole();
+  await setAuthorPermissions();
+}
+
+async function createAuthorRole() {
+  const existingRole = await strapi.query('plugin::users-permissions.role').findOne({
+    where: { type: 'author' },
+  });
+
+  if (!existingRole) {
+    await strapi.query('plugin::users-permissions.role').create({
+      data: {
+        name: 'Autor',
+        type: 'author',
+        description: 'Pode criar, listar, editar e apagar rascunhos de seus próprios artigos, anexos e tags conforme regras.',
+      },
+    });
+  }
 }
 
 async function main() {
