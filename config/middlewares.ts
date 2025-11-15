@@ -9,9 +9,7 @@ export default [
   {
     name: 'strapi::session',
     config: {
-      cookie: {
-        secure: process.env.NODE_ENV === 'production', // Only secure in production
-      },
+      contentSecurityPolicy: false,
     },
   },
   'strapi::favicon',
