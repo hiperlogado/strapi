@@ -49,6 +49,41 @@ async function setPublicPermissions(newPermissions) {
   await Promise.all(allPermissionsToCreate);
 }
 
+async function setAuthenticatedPermissions() {
+  const authenticatedRole = await strapi.query('plugin::users-permissions.role').findOne({
+    where: { type: 'authenticated' },
+  });
+
+  if (!authenticatedRole) {
+    console.log('Authenticated role not found. Skipping permissions.');
+    return;
+  }
+
+  const permissionsToGrant = [
+    'plugin::users-permissions.user.me',
+    'plugin::users-permissions.role.find',
+  ];
+
+  for (const action of permissionsToGrant) {
+    const permission = await strapi.query('plugin::users-permissions.permission').findOne({
+      where: {
+        action,
+        role: authenticatedRole.id,
+      },
+    });
+
+    if (!permission) {
+      await strapi.query('plugin::users-permissions.permission').create({
+        data: {
+          action,
+          role: authenticatedRole.id,
+        },
+      });
+      console.log(`Created permission: ${action} for authenticated`);
+    }
+  }
+}
+
 async function setAuthorPermissions() {
   const authorRole = await strapi.query('plugin::users-permissions.role').findOne({
     where: { type: 'author' },
@@ -198,6 +233,8 @@ async function updateBlocks(blocks) {
 }
 
 async function importArticles() {
+  const author = await strapi.query('api::author.author').findOne();
+
   for (const article of articles) {
     const cover = await checkFileExistsBeforeUpload([`${article.slug}.jpg`]);
     const updatedBlocks = await updateBlocks(article.blocks);
@@ -208,6 +245,7 @@ async function importArticles() {
         ...article,
         cover,
         blocks: updatedBlocks,
+        author: author ? author.id : null,
         // Make sure it's not a draft
         publishedAt: Date.now(),
       },
@@ -285,6 +323,7 @@ async function importSeedData() {
   await importAbout();
   await createAuthorRole();
   await setAuthorPermissions();
+  await setAuthenticatedPermissions();
   await createAdminRole();
   await setAdminPermissions();
 }
