@@ -511,6 +511,7 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    criado_por: Schema.Attribute.Integer;
     datahora_fim: Schema.Attribute.DateTime;
     datahora_inicio: Schema.Attribute.DateTime;
     datas_evento: Schema.Attribute.Component<'shared.data-evento', true>;

@@ -101,9 +101,14 @@
     "destaque": {
       "type": "boolean",
       "default": false
-    },    
+    },
     "criado_por": {
       "type": "integer"
+    },
+    "created_by_id": {
+      "type": "integer",
+      "configurable": false,
+      "private": true
     }
   }
 }

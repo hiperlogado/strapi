@@ -14,7 +14,7 @@
       "name": "Apache 2.0",
       "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "x-generation-date": "2025-11-18T06:45:20.381Z"
+    "x-generation-date": "2025-11-18T06:48:15.985Z"
   },
   "x-strapi-config": {
     "plugins": [
@@ -4706,6 +4706,9 @@
               "destaque": {
                 "type": "boolean"
               },
+              "criado_por": {
+                "type": "integer"
+              },
               "created_by_id": {
                 "type": "integer"
               },
@@ -6038,6 +6041,9 @@
                     "destaque": {
                       "type": "boolean"
                     },
+                    "criado_por": {
+                      "type": "integer"
+                    },
                     "created_by_id": {
                       "type": "integer"
                     },
@@ -6256,6 +6262,9 @@
           },
           "destaque": {
             "type": "boolean"
+          },
+          "criado_por": {
+            "type": "integer"
           },
           "created_by_id": {
             "type": "integer"
@@ -7758,6 +7767,9 @@
                 "destaque": {
                   "type": "boolean"
                 },
+                "criado_por": {
+                  "type": "integer"
+                },
                 "created_by_id": {
                   "type": "integer"
                 },
@@ -9163,6 +9175,9 @@
                 },
                 "destaque": {
                   "type": "boolean"
+                },
+                "criado_por": {
+                  "type": "integer"
                 },
                 "created_by_id": {
                   "type": "integer"
@@ -11688,6 +11703,9 @@
                 },
                 "destaque": {
                   "type": "boolean"
+                },
+                "criado_por": {
+                  "type": "integer"
                 },
                 "created_by_id": {
                   "type": "integer"
