@@ -497,7 +497,7 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
     singularName: 'article';
   };
   options: {
-    draftAndPublish: true;
+    draftAndPublish: false;
   };
   attributes: {
     anexo: Schema.Attribute.Relation<'manyToOne', 'api::anexo.anexo'>;
