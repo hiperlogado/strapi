@@ -5,7 +5,7 @@ export default ({ env }) => ({
           provider: "strapi-provider-upload-vercel",
           providerOptions: {
             token: env('BLOB_READ_WRITE_TOKEN'),
-            sizeLimit: 100 * 1024 * 1024, // 100mb
+            sizeLimit: 104857600, // 100mb in bytes
             addRandomSuffix: true,
             cacheControlMaxAge: 31536000,
             folder: "uploads",
