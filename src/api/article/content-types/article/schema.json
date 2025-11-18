@@ -109,6 +109,10 @@
       "type": "integer",
       "configurable": false,
       "private": true
+    },
+    "submissao": {
+      "type": "boolean",
+      "default": false
     }
   }
 }
