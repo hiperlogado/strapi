@@ -497,7 +497,7 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
     singularName: 'article';
   };
   options: {
-    draftAndPublish: false;
+    draftAndPublish: true;
   };
   attributes: {
     anexo: Schema.Attribute.Relation<'manyToOne', 'api::anexo.anexo'>;
@@ -507,9 +507,11 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
     >;
     category: Schema.Attribute.Relation<'manyToOne', 'api::category.category'>;
     cover: Schema.Attribute.Media<'images' | 'files' | 'videos'>;
+    created_by_id: Schema.Attribute.Integer & Schema.Attribute.Private;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    criado_por: Schema.Attribute.Integer;
     datahora_fim: Schema.Attribute.DateTime;
     datahora_inicio: Schema.Attribute.DateTime;
     datas_evento: Schema.Attribute.Component<'shared.data-evento', true>;
