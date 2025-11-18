@@ -31,7 +31,17 @@ export default [
   'strapi::cors',
   'strapi::poweredBy',
   'strapi::query',
-  'strapi::body',
+  {
+    name: 'strapi::body',
+    config: {
+      formLimit: '100mb', // multipart data, such as files
+      jsonLimit: '100mb', // json requests
+      textLimit: '100mb', // text requests
+      formidable: {
+        maxFileSize: 100 * 1024 * 1024, // 100mb
+      },
+    },
+  },
 
   // SESSION FIX — necessário para Railway
   {
