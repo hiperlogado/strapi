@@ -24,7 +24,7 @@
       "type": "relation",
       "relation": "manyToMany",
       "target": "api::tag.tag",
-      "mappedBy": "anexos"
+      "inversedBy": "anexos"
     },
     "home": {
       "type": "boolean",
