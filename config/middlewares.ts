@@ -28,7 +28,20 @@ export default [
     },
   },
 
-  'strapi::cors',
+  {
+    name: 'strapi::cors',
+    config: {
+      origin: ['*'],
+      headers: [
+        'Content-Type',
+        'Authorization',
+        'apollo-require-preflight',
+        'x-apollo-operation-name',
+      ],
+      methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+      keepHeadersOnError: true,
+    },
+  },
   'strapi::poweredBy',
   'strapi::query',
   {
