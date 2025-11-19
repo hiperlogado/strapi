@@ -87,9 +87,9 @@
     },
     "anexo": {
       "type": "relation",
-      "relation": "manyToOne",
+      "relation": "oneToMany",
       "target": "api::anexo.anexo",
-      "inversedBy": "articles"
+      "mappedBy": "articles"
     },
     "id_legacy": {
       "type": "integer"

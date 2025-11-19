@@ -16,15 +16,15 @@
     },
     "articles": {
       "type": "relation",
-      "relation": "oneToMany",
+      "relation": "manyToOne",
       "target": "api::article.article",
-      "mappedBy": "anexo"
+      "inversedBy": "anexo"
     },
     "tags": {
       "type": "relation",
       "relation": "manyToMany",
       "target": "api::tag.tag",
-      "inversedBy": "anexos"
+      "mappedBy": "anexos"
     },
     "home": {
       "type": "boolean",
