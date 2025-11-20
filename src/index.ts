@@ -106,22 +106,34 @@ export default {
       `,
       resolversConfig: {
         "Query.articleCount": {
-          auth: false, // <- torna público
+          auth: false,
+        },
+        "Query.article": {
+          auth: false, // <- permite consultar artigo por ID
+        },
+        "Query.articles": {
+          auth: false, // <- permite listar artigos
+        },
+        "Query.anexo": {
+          auth: false, // <- permite consultar anexo por ID
+        },
+        "Query.anexos": {
+          auth: false, // <- permite listar anexos
         },
         "Query.uploadFiles": {
-          auth: false, // <- permite listar arquivos publicamente
+          auth: false,
         },
         "Query.uploadFile": {
-          auth: false, // <- permite buscar arquivo por ID publicamente
+          auth: false,
         },
         "Mutation.createAnexo": {
-          auth: false, // <- permite criar anexo publicamente
+          auth: false,
         },
         "Mutation.updateAnexo": {
-          auth: false, // <- permite atualizar anexo publicamente
+          auth: false,
         },
         "UploadFile.id": {
-          auth: false, // <- permite acesso ao campo id
+          auth: false,
         },
       },
       resolvers: {
