@@ -19,6 +19,58 @@ const recursivelyReplaceOperators = (data: any, operators: any): any => {
 };
 
 export default {
+  async bootstrap({ strapi }: { strapi: Core.Strapi }) {
+    // Configure public permissions for upload plugin
+    const publicRole = await strapi
+      .query('plugin::users-permissions.role')
+      .findOne({ where: { type: 'public' } });
+
+    if (publicRole) {
+      const actions = [
+        'plugin::upload.content-api.find',
+        'plugin::upload.content-api.findOne',
+      ];
+
+      for (const action of actions) {
+        const permission = await strapi
+          .query('plugin::users-permissions.permission')
+          .findOne({
+            where: {
+              role: publicRole.id,
+              action,
+            },
+          });
+
+        if (permission) {
+          if (!permission.enabled) {
+            await strapi
+              .query('plugin::users-permissions.permission')
+              .update({
+                where: { id: permission.id },
+                data: { enabled: true },
+              });
+            strapi.log.info(`  ✅ Enabled existing permission: ${action}`);
+          } else {
+            strapi.log.info(`  ℹ️ Permission already enabled: ${action}`);
+          }
+        } else {
+          await strapi
+            .query('plugin::users-permissions.permission')
+            .create({
+              data: {
+                action,
+                role: publicRole.id,
+                enabled: true,
+              },
+            });
+          strapi.log.info(`  ✅ Created and enabled permission: ${action}`);
+        }
+      }
+
+      strapi.log.info('✅ Upload plugin permissions configured for public role');
+    }
+  },
+
   register({ strapi }: { strapi: Core.Strapi }) {
     const extensionService = strapi.plugin('graphql').service('extension');
 
@@ -31,10 +83,23 @@ export default {
         extend type Article {
           proximo: Int
         }
+        
+        extend type UploadFile {
+          id: Int
+        }
       `,
       resolversConfig: {
         "Query.articleCount": {
           auth: false, // <- torna público
+        },
+        "Query.uploadFiles": {
+          auth: false, // <- permite listar arquivos publicamente
+        },
+        "Query.uploadFile": {
+          auth: false, // <- permite buscar arquivo por ID publicamente
+        },
+        "UploadFile.id": {
+          auth: false, // <- permite acesso ao campo id
         },
       },
       resolvers: {
@@ -59,6 +124,13 @@ export default {
               const dataFim = new Date(parent.datahora_fim);
               const agora = new Date();
               return dataFim >= agora ? 1 : 0;
+            }
+          }
+        },
+        UploadFile: {
+          id: {
+            resolve(parent: any) {
+              return parent.id;
             }
           }
         }
