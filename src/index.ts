@@ -26,9 +26,25 @@ export default {
       .findOne({ where: { type: 'public' } });
 
     if (publicRole) {
+      // Log all permissions to debug
+      const allPublicPerms = await strapi
+        .query('plugin::users-permissions.permission')
+        .findMany({
+          where: { role: publicRole.id },
+          limit: 200,
+        });
+
+      strapi.log.info('📋 All public role permissions:');
+      allPublicPerms.forEach((perm: any) => {
+        if (perm.action.includes('anexo')) {
+          strapi.log.info(`  - ${perm.action} (enabled: ${perm.enabled})`);
+        }
+      });
+
       const actions = [
         'plugin::upload.content-api.find',
         'plugin::upload.content-api.findOne',
+        'api::anexo.anexo.create',
       ];
 
       for (const action of actions) {
@@ -67,7 +83,7 @@ export default {
         }
       }
 
-      strapi.log.info('✅ Upload plugin permissions configured for public role');
+      strapi.log.info('✅ Public permissions configured (upload + anexo)');
     }
   },
 
@@ -97,6 +113,9 @@ export default {
         },
         "Query.uploadFile": {
           auth: false, // <- permite buscar arquivo por ID publicamente
+        },
+        "Mutation.createAnexo": {
+          auth: false, // <- permite criar anexo publicamente
         },
         "UploadFile.id": {
           auth: false, // <- permite acesso ao campo id
