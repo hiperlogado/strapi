@@ -117,6 +117,9 @@ export default {
         "Mutation.createAnexo": {
           auth: false, // <- permite criar anexo publicamente
         },
+        "Mutation.updateAnexo": {
+          auth: false, // <- permite atualizar anexo publicamente
+        },
         "UploadFile.id": {
           auth: false, // <- permite acesso ao campo id
         },
