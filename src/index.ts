@@ -109,16 +109,16 @@ export default {
           auth: false,
         },
         "Query.article": {
-          auth: false, // <- permite consultar artigo por ID
+          auth: false,
         },
         "Query.articles": {
-          auth: false, // <- permite listar artigos
+          auth: false,
         },
         "Query.anexo": {
-          auth: false, // <- permite consultar anexo por ID
+          auth: false,
         },
         "Query.anexos": {
-          auth: false, // <- permite listar anexos
+          auth: false,
         },
         "Query.uploadFiles": {
           auth: false,
@@ -132,8 +132,11 @@ export default {
         "Mutation.updateAnexo": {
           auth: false,
         },
+        "Mutation.deleteAnexo": {
+          auth: false,
+        },
         "Article.anexo": {
-          auth: false, // <- permite acessar anexo do artigo
+          auth: false,
         },
         "UploadFile.id": {
           auth: false,
