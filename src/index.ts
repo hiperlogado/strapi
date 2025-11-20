@@ -132,6 +132,9 @@ export default {
         "Mutation.updateAnexo": {
           auth: false,
         },
+        "Article.anexo": {
+          auth: false, // <- permite acessar anexo do artigo
+        },
         "UploadFile.id": {
           auth: false,
         },
