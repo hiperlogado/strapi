@@ -14,7 +14,7 @@
       "name": "Apache 2.0",
       "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "x-generation-date": "2025-11-21T04:44:04.084Z"
+    "x-generation-date": "2025-11-21T06:59:46.501Z"
   },
   "x-strapi-config": {
     "plugins": [
@@ -4718,6 +4718,9 @@
               "submissao": {
                 "type": "boolean"
               },
+              "projeto": {
+                "type": "integer"
+              },
               "locale": {
                 "type": "string"
               },
@@ -5729,7 +5732,9 @@
                         "tipo": {
                           "type": "string",
                           "enum": [
+                            "Contato",
                             "Eventos",
+                            "Página",
                             "Postagens"
                           ]
                         },
@@ -5737,6 +5742,9 @@
                           "type": "string"
                         },
                         "ordem": {
+                          "type": "integer"
+                        },
+                        "projeto": {
                           "type": "integer"
                         },
                         "createdAt": {
@@ -6072,6 +6080,9 @@
                     "submissao": {
                       "type": "boolean"
                     },
+                    "projeto": {
+                      "type": "integer"
+                    },
                     "createdAt": {
                       "type": "string",
                       "format": "date-time"
@@ -6299,6 +6310,9 @@
           },
           "submissao": {
             "type": "boolean"
+          },
+          "projeto": {
+            "type": "integer"
           },
           "createdAt": {
             "type": "string",
@@ -7480,7 +7494,9 @@
                     "tipo": {
                       "type": "string",
                       "enum": [
+                        "Contato",
                         "Eventos",
+                        "Página",
                         "Postagens"
                       ]
                     },
@@ -7488,6 +7504,9 @@
                       "type": "string"
                     },
                     "ordem": {
+                      "type": "integer"
+                    },
+                    "projeto": {
                       "type": "integer"
                     },
                     "createdAt": {
@@ -7823,6 +7842,9 @@
                 "submissao": {
                   "type": "boolean"
                 },
+                "projeto": {
+                  "type": "integer"
+                },
                 "createdAt": {
                   "type": "string",
                   "format": "date-time"
@@ -7976,7 +7998,9 @@
               "tipo": {
                 "type": "string",
                 "enum": [
+                  "Contato",
                   "Eventos",
+                  "Página",
                   "Postagens"
                 ]
               },
@@ -7984,6 +8008,9 @@
                 "type": "string"
               },
               "ordem": {
+                "type": "integer"
+              },
+              "projeto": {
                 "type": "integer"
               },
               "locale": {
@@ -8921,7 +8948,9 @@
                     "tipo": {
                       "type": "string",
                       "enum": [
+                        "Contato",
                         "Eventos",
+                        "Página",
                         "Postagens"
                       ]
                     },
@@ -8929,6 +8958,9 @@
                       "type": "string"
                     },
                     "ordem": {
+                      "type": "integer"
+                    },
+                    "projeto": {
                       "type": "integer"
                     },
                     "createdAt": {
@@ -9264,6 +9296,9 @@
                 "submissao": {
                   "type": "boolean"
                 },
+                "projeto": {
+                  "type": "integer"
+                },
                 "createdAt": {
                   "type": "string",
                   "format": "date-time"
@@ -9324,7 +9359,9 @@
           "tipo": {
             "type": "string",
             "enum": [
+              "Contato",
               "Eventos",
+              "Página",
               "Postagens"
             ]
           },
@@ -9332,6 +9369,9 @@
             "type": "string"
           },
           "ordem": {
+            "type": "integer"
+          },
+          "projeto": {
             "type": "integer"
           },
           "createdAt": {
@@ -11481,7 +11521,9 @@
                     "tipo": {
                       "type": "string",
                       "enum": [
+                        "Contato",
                         "Eventos",
+                        "Página",
                         "Postagens"
                       ]
                     },
@@ -11489,6 +11531,9 @@
                       "type": "string"
                     },
                     "ordem": {
+                      "type": "integer"
+                    },
+                    "projeto": {
                       "type": "integer"
                     },
                     "createdAt": {
@@ -11823,6 +11868,9 @@
                 },
                 "submissao": {
                   "type": "boolean"
+                },
+                "projeto": {
+                  "type": "integer"
                 },
                 "createdAt": {
                   "type": "string",

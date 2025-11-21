@@ -1,5 +1,16 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface SharedCover extends Struct.ComponentSchema {
+  collectionName: 'covers';
+  info: {
+    displayName: 'Cover';
+  };
+  attributes: {
+    alt: Schema.Attribute.String;
+    image: Schema.Attribute.Media;
+  };
+}
+
 export interface SharedDataEvento extends Struct.ComponentSchema {
   collectionName: 'components_shared_data_eventos';
   info: {
@@ -76,6 +87,7 @@ export interface SharedSlider extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
+      'shared.cover': SharedCover;
       'shared.data-evento': SharedDataEvento;
       'shared.media': SharedMedia;
       'shared.quote': SharedQuote;

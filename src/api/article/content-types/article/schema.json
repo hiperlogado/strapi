@@ -117,6 +117,9 @@
     "submissao": {
       "type": "boolean",
       "default": false
+    },
+    "projeto": {
+      "type": "integer"
     }
   }
 }

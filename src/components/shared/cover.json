@@ -1,0 +1,16 @@
+{
+  "collectionName": "covers",
+  "info": {
+    "displayName": "Cover"
+  },
+  "attributes": {
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false
+    },
+    "alt": {
+      "type": "string"
+    }
+  }
+}
