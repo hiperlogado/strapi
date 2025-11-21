@@ -153,6 +153,9 @@ export default {
         "UploadFile.id": {
           auth: false,
         },
+        "UsersPermissionsUser.projeto": {
+          auth: false,
+        },
       },
       resolvers: {
         Query: {
