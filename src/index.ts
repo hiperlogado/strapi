@@ -85,6 +85,60 @@ export default {
 
       strapi.log.info('✅ Public permissions configured (upload + anexo)');
     }
+
+    // Configure Autor role permissions for authentication
+    const autorRole = await strapi
+      .query('plugin::users-permissions.role')
+      .findOne({ where: { name: 'Autor' } });
+
+    if (!autorRole) {
+      strapi.log.warn('⚠️ Role "Autor" not found. Skipping Autor permissions configuration.');
+    } else {
+      strapi.log.info('🔧 Configuring Autor role permissions...');
+
+      const autorActions = [
+        'plugin::users-permissions.auth.callback',
+        'plugin::users-permissions.user.me',
+      ];
+
+      for (const action of autorActions) {
+        const permission = await strapi
+          .query('plugin::users-permissions.permission')
+          .findOne({
+            where: {
+              role: autorRole.id,
+              action,
+            },
+          });
+
+        if (permission) {
+          if (!permission.enabled) {
+            await strapi
+              .query('plugin::users-permissions.permission')
+              .update({
+                where: { id: permission.id },
+                data: { enabled: true },
+              });
+            strapi.log.info(`  ✅ Enabled existing permission for Autor: ${action}`);
+          } else {
+            strapi.log.info(`  ℹ️ Permission already enabled for Autor: ${action}`);
+          }
+        } else {
+          await strapi
+            .query('plugin::users-permissions.permission')
+            .create({
+              data: {
+                action,
+                role: autorRole.id,
+                enabled: true,
+              },
+            });
+          strapi.log.info(`  ✅ Created and enabled permission for Autor: ${action}`);
+        }
+      }
+
+      strapi.log.info('✅ Autor role permissions configured');
+    }
   },
 
   register({ strapi }: { strapi: Core.Strapi }) {
