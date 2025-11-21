@@ -103,6 +103,10 @@ export default {
         extend type UploadFile {
           id: Int
         }
+        
+        extend type Projeto {
+          id: Int
+        }
       `,
       resolversConfig: {
         "Query.articleCount": {
@@ -153,6 +157,9 @@ export default {
         "UploadFile.id": {
           auth: false,
         },
+        "Projeto.id": {
+          auth: false,
+        },
         "UsersPermissionsUser.projeto": {
           auth: false,
         },
@@ -183,6 +190,13 @@ export default {
           }
         },
         UploadFile: {
+          id: {
+            resolve(parent: any) {
+              return parent.id;
+            }
+          }
+        },
+        Projeto: {
           id: {
             resolve(parent: any) {
               return parent.id;
