@@ -135,7 +135,7 @@ export default {
         "Mutation.deleteAnexo": {
           auth: false,
         },
-        "Article.anexo": {
+        "Article.anexos": {
           auth: false,
         },
         "UploadFile.id": {

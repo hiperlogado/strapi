@@ -21,7 +21,7 @@
       "type": "relation",
       "relation": "manyToOne",
       "target": "api::article.article",
-      "inversedBy": "anexo"
+      "inversedBy": "anexos"
     },
     "tags": {
       "type": "relation",

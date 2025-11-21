@@ -27,7 +27,11 @@
       "type": "media",
       "multiple": false,
       "required": false,
-      "allowedTypes": ["images", "files", "videos"]
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
     },
     "author": {
       "type": "relation",
@@ -85,7 +89,7 @@
       "target": "api::tag.tag",
       "inversedBy": "articles"
     },
-    "anexo": {
+    "anexos": {
       "type": "relation",
       "relation": "oneToMany",
       "target": "api::anexo.anexo",

@@ -14,7 +14,7 @@
       "name": "Apache 2.0",
       "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "x-generation-date": "2025-11-20T10:57:40.220Z"
+    "x-generation-date": "2025-11-21T00:37:07.762Z"
   },
   "x-strapi-config": {
     "plugins": [
@@ -4686,7 +4686,7 @@
                   "example": "string or id"
                 }
               },
-              "anexo": {
+              "anexos": {
                 "type": "array",
                 "items": {
                   "oneOf": [
@@ -5882,6 +5882,9 @@
                                 "documentId": {
                                   "type": "string"
                                 },
+                                "title": {
+                                  "type": "string"
+                                },
                                 "link": {
                                   "type": "string"
                                 },
@@ -6024,7 +6027,7 @@
                         }
                       }
                     },
-                    "anexo": {
+                    "anexos": {
                       "type": "array",
                       "items": {
                         "type": "object",
@@ -6252,7 +6255,7 @@
               }
             }
           },
-          "anexo": {
+          "anexos": {
             "type": "array",
             "items": {
               "type": "object",
@@ -7617,6 +7620,9 @@
                             "documentId": {
                               "type": "string"
                             },
+                            "title": {
+                              "type": "string"
+                            },
                             "link": {
                               "type": "string"
                             },
@@ -7759,7 +7765,7 @@
                     }
                   }
                 },
-                "anexo": {
+                "anexos": {
                   "type": "array",
                   "items": {
                     "type": "object",
@@ -9029,6 +9035,9 @@
                             "documentId": {
                               "type": "string"
                             },
+                            "title": {
+                              "type": "string"
+                            },
                             "link": {
                               "type": "string"
                             },
@@ -9171,7 +9180,7 @@
                     }
                   }
                 },
-                "anexo": {
+                "anexos": {
                   "type": "array",
                   "items": {
                     "type": "object",
@@ -11560,6 +11569,9 @@
                             "documentId": {
                               "type": "string"
                             },
+                            "title": {
+                              "type": "string"
+                            },
                             "link": {
                               "type": "string"
                             },
@@ -11702,7 +11714,7 @@
                     }
                   }
                 },
-                "anexo": {
+                "anexos": {
                   "type": "array",
                   "items": {
                     "type": "object",
