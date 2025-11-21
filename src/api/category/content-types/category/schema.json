@@ -26,6 +26,19 @@
     },
     "description": {
       "type": "text"
+    },
+    "tipo": {
+      "type": "enumeration",
+      "enum": [
+        "Eventos",
+        "Postagens"
+      ]
+    },
+    "name_menu": {
+      "type": "string"
+    },
+    "ordem": {
+      "type": "integer"
     }
   }
 }

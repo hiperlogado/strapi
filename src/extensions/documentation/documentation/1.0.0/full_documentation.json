@@ -14,7 +14,7 @@
       "name": "Apache 2.0",
       "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "x-generation-date": "2025-11-21T00:37:07.762Z"
+    "x-generation-date": "2025-11-21T04:44:04.084Z"
   },
   "x-strapi-config": {
     "plugins": [
@@ -5726,6 +5726,19 @@
                         "description": {
                           "type": "string"
                         },
+                        "tipo": {
+                          "type": "string",
+                          "enum": [
+                            "Eventos",
+                            "Postagens"
+                          ]
+                        },
+                        "name_menu": {
+                          "type": "string"
+                        },
+                        "ordem": {
+                          "type": "integer"
+                        },
                         "createdAt": {
                           "type": "string",
                           "format": "date-time"
@@ -7464,6 +7477,19 @@
                     "description": {
                       "type": "string"
                     },
+                    "tipo": {
+                      "type": "string",
+                      "enum": [
+                        "Eventos",
+                        "Postagens"
+                      ]
+                    },
+                    "name_menu": {
+                      "type": "string"
+                    },
+                    "ordem": {
+                      "type": "integer"
+                    },
                     "createdAt": {
                       "type": "string",
                       "format": "date-time"
@@ -7946,6 +7972,19 @@
               },
               "description": {
                 "type": "string"
+              },
+              "tipo": {
+                "type": "string",
+                "enum": [
+                  "Eventos",
+                  "Postagens"
+                ]
+              },
+              "name_menu": {
+                "type": "string"
+              },
+              "ordem": {
+                "type": "integer"
               },
               "locale": {
                 "type": "string"
@@ -8879,6 +8918,19 @@
                     "description": {
                       "type": "string"
                     },
+                    "tipo": {
+                      "type": "string",
+                      "enum": [
+                        "Eventos",
+                        "Postagens"
+                      ]
+                    },
+                    "name_menu": {
+                      "type": "string"
+                    },
+                    "ordem": {
+                      "type": "integer"
+                    },
                     "createdAt": {
                       "type": "string",
                       "format": "date-time"
@@ -9268,6 +9320,19 @@
           },
           "description": {
             "type": "string"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "Eventos",
+              "Postagens"
+            ]
+          },
+          "name_menu": {
+            "type": "string"
+          },
+          "ordem": {
+            "type": "integer"
           },
           "createdAt": {
             "type": "string",
@@ -11412,6 +11477,19 @@
                     },
                     "description": {
                       "type": "string"
+                    },
+                    "tipo": {
+                      "type": "string",
+                      "enum": [
+                        "Eventos",
+                        "Postagens"
+                      ]
+                    },
+                    "name_menu": {
+                      "type": "string"
+                    },
+                    "ordem": {
+                      "type": "integer"
                     },
                     "createdAt": {
                       "type": "string",
