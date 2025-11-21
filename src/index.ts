@@ -120,6 +120,18 @@ export default {
         "Query.anexos": {
           auth: false,
         },
+        "Query.projeto": {
+          auth: false,
+        },
+        "Query.projetos": {
+          auth: false,
+        },
+        "Query.usersPermissionsUser": {
+          auth: false,
+        },
+        "Query.usersPermissionsUsers": {
+          auth: false,
+        },
         "Query.uploadFiles": {
           auth: false,
         },
