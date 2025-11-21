@@ -14,7 +14,7 @@
       "name": "Apache 2.0",
       "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "x-generation-date": "2025-11-21T07:42:34.650Z"
+    "x-generation-date": "2025-11-21T12:47:41.311Z"
   },
   "x-strapi-config": {
     "plugins": [
@@ -4719,7 +4719,7 @@
                 "type": "boolean"
               },
               "projeto": {
-                "type": "integer"
+                "type": "string"
               },
               "locale": {
                 "type": "string"
@@ -5745,7 +5745,7 @@
                           "type": "integer"
                         },
                         "projeto": {
-                          "type": "integer"
+                          "type": "string"
                         },
                         "createdAt": {
                           "type": "string",
@@ -6081,7 +6081,7 @@
                       "type": "boolean"
                     },
                     "projeto": {
-                      "type": "integer"
+                      "type": "string"
                     },
                     "createdAt": {
                       "type": "string",
@@ -6312,7 +6312,7 @@
             "type": "boolean"
           },
           "projeto": {
-            "type": "integer"
+            "type": "string"
           },
           "createdAt": {
             "type": "string",
@@ -7507,7 +7507,7 @@
                       "type": "integer"
                     },
                     "projeto": {
-                      "type": "integer"
+                      "type": "string"
                     },
                     "createdAt": {
                       "type": "string",
@@ -7843,7 +7843,7 @@
                   "type": "boolean"
                 },
                 "projeto": {
-                  "type": "integer"
+                  "type": "string"
                 },
                 "createdAt": {
                   "type": "string",
@@ -8011,7 +8011,7 @@
                 "type": "integer"
               },
               "projeto": {
-                "type": "integer"
+                "type": "string"
               },
               "locale": {
                 "type": "string"
@@ -8961,7 +8961,7 @@
                       "type": "integer"
                     },
                     "projeto": {
-                      "type": "integer"
+                      "type": "string"
                     },
                     "createdAt": {
                       "type": "string",
@@ -9297,7 +9297,7 @@
                   "type": "boolean"
                 },
                 "projeto": {
-                  "type": "integer"
+                  "type": "string"
                 },
                 "createdAt": {
                   "type": "string",
@@ -9372,7 +9372,7 @@
             "type": "integer"
           },
           "projeto": {
-            "type": "integer"
+            "type": "string"
           },
           "createdAt": {
             "type": "string",
@@ -11534,7 +11534,7 @@
                       "type": "integer"
                     },
                     "projeto": {
-                      "type": "integer"
+                      "type": "string"
                     },
                     "createdAt": {
                       "type": "string",
@@ -11870,7 +11870,7 @@
                   "type": "boolean"
                 },
                 "projeto": {
-                  "type": "integer"
+                  "type": "string"
                 },
                 "createdAt": {
                   "type": "string",

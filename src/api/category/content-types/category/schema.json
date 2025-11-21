@@ -43,7 +43,7 @@
       "type": "integer"
     },
     "projeto": {
-      "type": "integer"
+      "type": "string"
     }
   }
 }

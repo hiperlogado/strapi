@@ -540,7 +540,7 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
       'api::article.article'
     > &
       Schema.Attribute.Private;
-    projeto: Schema.Attribute.Integer;
+    projeto: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
     slug: Schema.Attribute.UID<'title'>;
     submissao: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
@@ -610,7 +610,7 @@ export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
     name: Schema.Attribute.String;
     name_menu: Schema.Attribute.String;
     ordem: Schema.Attribute.Integer;
-    projeto: Schema.Attribute.Integer;
+    projeto: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
     slug: Schema.Attribute.UID;
     tipo: Schema.Attribute.Enumeration<
