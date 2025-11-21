@@ -30,7 +30,9 @@
     "tipo": {
       "type": "enumeration",
       "enum": [
+        "Contato",
         "Eventos",
+        "Página",
         "Postagens"
       ]
     },
