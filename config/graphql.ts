@@ -8,5 +8,8 @@ export default {
     apolloServer: {
       tracing: false,
     },
+    filterableAttributes: {
+      'plugin::users-permissions.user': ['projeto'],
+    },
   },
 };

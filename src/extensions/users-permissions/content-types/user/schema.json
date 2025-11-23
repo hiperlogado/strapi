@@ -9,14 +9,42 @@
     "draftAndPublish": false
   },
   "attributes": {
-    "username": { "type": "string", "minLength": 3, "required": true, "unique": true },
-    "email": { "type": "email", "minLength": 6, "required": true, "unique": true },
-    "provider": { "type": "string" },
-    "password": { "type": "password", "minLength": 6, "private": true },
-    "resetPasswordToken": { "type": "string", "private": true },
-    "confirmationToken": { "type": "string", "private": true },
-    "confirmed": { "type": "boolean", "default": false },
-    "blocked": { "type": "boolean", "default": false },
+    "username": {
+      "type": "string",
+      "minLength": 3,
+      "required": true,
+      "unique": true
+    },
+    "email": {
+      "type": "email",
+      "minLength": 6,
+      "required": true,
+      "unique": true
+    },
+    "provider": {
+      "type": "string"
+    },
+    "password": {
+      "type": "password",
+      "minLength": 6,
+      "private": true
+    },
+    "resetPasswordToken": {
+      "type": "string",
+      "private": true
+    },
+    "confirmationToken": {
+      "type": "string",
+      "private": true
+    },
+    "confirmed": {
+      "type": "boolean",
+      "default": false
+    },
+    "blocked": {
+      "type": "boolean",
+      "default": false
+    },
     "role": {
       "type": "relation",
       "relation": "manyToOne",

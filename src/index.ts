@@ -312,6 +312,49 @@ export default {
               return count;
             },
           },
+          usersPermissionsUsers: {
+            async resolve(parent: any, args: any, context: any) {
+              const { filters, ...rest } = args;
+
+              // Se houver filtro de projeto, processar manualmente
+              if (filters?.projeto) {
+                const projetoFilter = filters.projeto;
+                delete filters.projeto;
+
+                // Converter operadores GraphQL para formato do entity service
+                const convertedProjetoFilter: any = {};
+                if (projetoFilter.documentId) {
+                  if (projetoFilter.documentId.eq) {
+                    convertedProjetoFilter.documentId = { $eq: projetoFilter.documentId.eq };
+                  } else if (projetoFilter.documentId.ne) {
+                    convertedProjetoFilter.documentId = { $ne: projetoFilter.documentId.ne };
+                  } else if (projetoFilter.documentId.in) {
+                    convertedProjetoFilter.documentId = { $in: projetoFilter.documentId.in };
+                  }
+                }
+
+                // Buscar usuários com o filtro de projeto
+                const users = await strapi.entityService.findMany(
+                  'plugin::users-permissions.user',
+                  {
+                    filters: {
+                      ...filters,
+                      projeto: convertedProjetoFilter,
+                    },
+                    ...rest,
+                  }
+                );
+
+                return users;
+              }
+
+              // Caso contrário, usar o resolver padrão
+              return strapi.entityService.findMany(
+                'plugin::users-permissions.user',
+                args
+              );
+            },
+          },
         },
         Article: {
           proximo: {

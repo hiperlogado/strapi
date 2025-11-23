@@ -25,5 +25,13 @@ module.exports = (plugin) => {
     }
   };
 
+  // Allow filtering by projeto relation in GraphQL
+  if (plugin.config) {
+    plugin.config['graphql'] = {
+      ...(plugin.config['graphql'] || {}),
+      filterableAttributes: ['projeto'],
+    };
+  }
+
   return plugin;
 };
