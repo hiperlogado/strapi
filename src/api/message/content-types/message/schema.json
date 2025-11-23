@@ -1,0 +1,48 @@
+{
+    "kind": "collectionType",
+    "collectionName": "messages",
+    "info": {
+        "singularName": "message",
+        "pluralName": "messages",
+        "displayName": "Message",
+        "description": "Mensagens entre usuários"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "remetente": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "plugin::users-permissions.user"
+        },
+        "destinatario": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "plugin::users-permissions.user"
+        },
+        "assunto": {
+            "type": "string",
+            "maxLength": 255
+        },
+        "conteudo": {
+            "type": "text",
+            "required": true
+        },
+        "lida": {
+            "type": "boolean",
+            "default": false
+        },
+        "data_leitura": {
+            "type": "datetime"
+        },
+        "notificacao_enviada": {
+            "type": "boolean",
+            "default": false
+        },
+        "projeto": {
+            "type": "string"
+        }
+    }
+}

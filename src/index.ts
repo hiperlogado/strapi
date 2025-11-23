@@ -139,6 +139,63 @@ export default {
 
       strapi.log.info('✅ Autor role permissions configured');
     }
+
+    // Configure Authenticated role permissions for messages
+    const authenticatedRole = await strapi
+      .query('plugin::users-permissions.role')
+      .findOne({ where: { type: 'authenticated' } });
+
+    if (!authenticatedRole) {
+      strapi.log.warn('⚠️ Role "Authenticated" not found. Skipping message permissions configuration.');
+    } else {
+      strapi.log.info('🔧 Configuring Authenticated role permissions for messages...');
+
+      const messageActions = [
+        'api::message.message.find',
+        'api::message.message.findOne',
+        'api::message.message.create',
+        'api::message.message.update',
+        'api::message.message.delete',
+      ];
+
+      for (const action of messageActions) {
+        const permission = await strapi
+          .query('plugin::users-permissions.permission')
+          .findOne({
+            where: {
+              role: authenticatedRole.id,
+              action,
+            },
+          });
+
+        if (permission) {
+          if (!permission.enabled) {
+            await strapi
+              .query('plugin::users-permissions.permission')
+              .update({
+                where: { id: permission.id },
+                data: { enabled: true },
+              });
+            strapi.log.info(`  ✅ Enabled existing permission for Authenticated: ${action}`);
+          } else {
+            strapi.log.info(`  ℹ️ Permission already enabled for Authenticated: ${action}`);
+          }
+        } else {
+          await strapi
+            .query('plugin::users-permissions.permission')
+            .create({
+              data: {
+                action,
+                role: authenticatedRole.id,
+                enabled: true,
+              },
+            });
+          strapi.log.info(`  ✅ Created and enabled permission for Authenticated: ${action}`);
+        }
+      }
+
+      strapi.log.info('✅ Authenticated role permissions configured for messages');
+    }
   },
 
   register({ strapi }: { strapi: Core.Strapi }) {
@@ -216,6 +273,31 @@ export default {
         },
         "UsersPermissionsUser.projeto": {
           auth: false,
+        },
+        "Query.message": {
+          auth: {
+            scope: ['api::message.message.findOne']
+          },
+        },
+        "Query.messages": {
+          auth: {
+            scope: ['api::message.message.find']
+          },
+        },
+        "Mutation.createMessage": {
+          auth: {
+            scope: ['api::message.message.create']
+          },
+        },
+        "Mutation.updateMessage": {
+          auth: {
+            scope: ['api::message.message.update']
+          },
+        },
+        "Mutation.deleteMessage": {
+          auth: {
+            scope: ['api::message.message.delete']
+          },
         },
       },
       resolvers: {
