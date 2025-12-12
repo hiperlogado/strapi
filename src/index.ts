@@ -316,43 +316,81 @@ export default {
             async resolve(parent: any, args: any, context: any) {
               const { filters, ...rest } = args;
 
-              // Se houver filtro de projeto, processar manualmente
-              if (filters?.projeto) {
-                const projetoFilter = filters.projeto;
-                delete filters.projeto;
+              // Função recursiva para converter operadores GraphQL para entity service
+              const convertFilters = (filter: any): any => {
+                if (!filter || typeof filter !== 'object') {
+                  return filter;
+                }
 
-                // Converter operadores GraphQL para formato do entity service
-                const convertedProjetoFilter: any = {};
-                if (projetoFilter.documentId) {
-                  if (projetoFilter.documentId.eq) {
-                    convertedProjetoFilter.documentId = { $eq: projetoFilter.documentId.eq };
-                  } else if (projetoFilter.documentId.ne) {
-                    convertedProjetoFilter.documentId = { $ne: projetoFilter.documentId.ne };
-                  } else if (projetoFilter.documentId.in) {
-                    convertedProjetoFilter.documentId = { $in: projetoFilter.documentId.in };
+                const converted: any = {};
+
+                for (const [key, value] of Object.entries(filter)) {
+                  // Operadores lógicos
+                  if (key === 'and' && Array.isArray(value)) {
+                    converted.$and = value.map(convertFilters);
+                  } else if (key === 'or' && Array.isArray(value)) {
+                    converted.$or = value.map(convertFilters);
+                  } else if (key === 'not') {
+                    converted.$not = convertFilters(value);
+                  }
+                  // Operadores de comparação
+                  else if (key === 'eq') {
+                    return { $eq: value };
+                  } else if (key === 'ne') {
+                    return { $ne: value };
+                  } else if (key === 'in') {
+                    return { $in: value };
+                  } else if (key === 'notIn') {
+                    return { $notIn: value };
+                  } else if (key === 'lt') {
+                    return { $lt: value };
+                  } else if (key === 'lte') {
+                    return { $lte: value };
+                  } else if (key === 'gt') {
+                    return { $gt: value };
+                  } else if (key === 'gte') {
+                    return { $gte: value };
+                  } else if (key === 'contains') {
+                    return { $contains: value };
+                  } else if (key === 'notContains') {
+                    return { $notContains: value };
+                  } else if (key === 'containsi') {
+                    return { $containsi: value };
+                  } else if (key === 'notContainsi') {
+                    return { $notContainsi: value };
+                  } else if (key === 'startsWith') {
+                    return { $startsWith: value };
+                  } else if (key === 'endsWith') {
+                    return { $endsWith: value };
+                  } else if (key === 'null') {
+                    return { $null: value };
+                  } else if (key === 'notNull') {
+                    return { $notNull: value };
+                  } else if (key === 'between') {
+                    return { $between: value };
+                  }
+                  // Campos normais ou relações
+                  else {
+                    converted[key] = convertFilters(value);
                   }
                 }
 
-                // Buscar usuários com o filtro de projeto
-                const users = await strapi.entityService.findMany(
-                  'plugin::users-permissions.user',
-                  {
-                    filters: {
-                      ...filters,
-                      projeto: convertedProjetoFilter,
-                    },
-                    ...rest,
-                  }
-                );
+                return converted;
+              };
 
-                return users;
-              }
+              // Converter todos os filtros
+              const convertedFilters = filters ? convertFilters(filters) : {};
 
-              // Caso contrário, usar o resolver padrão
-              return strapi.entityService.findMany(
+              // Buscar usuários
+              const users = await strapi.entityService.findMany(
                 'plugin::users-permissions.user',
-                args
+                {
+                  filters: convertedFilters,
+                  ...rest,
+                }
               );
+
+              return users;
             },
           },
         },
